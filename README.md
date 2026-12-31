@@ -6,7 +6,7 @@ A lightweight health dashboard for an Ubuntu WSL lab on Windows. See available m
 
 ## Run the live dashboard
 
-Start the monitor first to write the initial snapshot, then start the dashboard from the checkout.
+The live dashboard requires Python 3.11 or newer. Start the monitor first to write the initial snapshot, then start the dashboard from the checkout.
 
 ```bash
 python3 monitor_lab.py

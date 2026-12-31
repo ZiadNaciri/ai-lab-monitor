@@ -6,7 +6,7 @@
     "load": {"value": 0.32, "samples": [0.26, 0.52, 0.31, 0.4, 0.62, 0.31, 0.23, 0.53, 0.68, 0.44, 0.26, 0.32]}
   },
   "services": [
-    {"id": "tailscale", "name": "Tailscale", "state": "up", "detail": "Private network connected"},
+    {"id": "tailscale", "name": "Tailscale", "state": "up", "detail": "Tailscale running with an IPv4 address"},
     {"id": "workbench", "name": "Opportunity Hunter", "state": "up", "detail": "Local workbench responding"},
     {"id": "model", "name": "LM Studio", "state": "up", "detail": "Local API requires a token"}
   ],

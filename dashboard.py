@@ -109,7 +109,7 @@ def service_statuses(windows):
     state = command("systemctl", "is-active", "tailscaled")
     address = command("tailscale", "ip", "-4") if state == "active" else None
     if address:
-        tailscale = ("up", "Private network connected")
+        tailscale = ("up", "Tailscale running with an IPv4 address")
     elif state == "active":
         tailscale = ("warn", "Running without a Tailscale IPv4 address")
     else:

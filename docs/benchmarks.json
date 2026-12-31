@@ -1,6 +1,6 @@
 {
   "setup": "Intel Core i7-8665U · LM Studio on Windows · CPU only · Q4_K_M · 4,096-token context",
-  "note": "Five fixed Python tasks, one attempt each at temperature 0 after a warm-up. Tokens/sec includes request overhead. First-token latency is the median. Peak RAM is whole Windows host physical memory in use, sampled once per second.",
+  "note": "Five fixed Python tasks, one attempt each at temperature 0 after a warm-up. Tokens/sec includes request overhead. First-token latency is the median. Peak RAM is whole Windows host physical memory in use, sampled once per second. Qwen3.5 used the native LM Studio API with reasoning off and engine-reported first-token latency. The earlier Qwen2.5 runs used streamed chat completions and client-measured first-token latency. All three used the same tasks, test cases, and 192-token output cap.",
   "measured_at": "2026-12-31",
   "models": [
     {
@@ -25,6 +25,18 @@
       "peak_ram_gib": 13.79,
       "median_response_seconds": 24.18,
       "cases_passed": 23,
+      "cases_total": 30
+    },
+    {
+      "name": "Qwen3.5 4B (reasoning off)",
+      "tokens": 465,
+      "seconds": 95.71,
+      "passed": 4,
+      "total": 5,
+      "ttft_seconds": 1.99,
+      "peak_ram_gib": 12.47,
+      "median_response_seconds": 13.52,
+      "cases_passed": 24,
       "cases_total": 30
     }
   ]

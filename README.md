@@ -31,6 +31,8 @@ systemctl --user enable --now ai-lab-monitor-dashboard.service
 
 The public site serves only `docs/`, including the fictional snapshot in `demo.json`. The live endpoint reads the host’s files at request time and keeps addresses and raw logs out of its response.
 
+The live view also shows the last verified local backup if a restore-check job writes `verified_at` and `scope` set to `local` to `~/lab/backups/verified/status.json`. The status file and backup archives stay outside the repository.
+
 ## Run once
 
 Requires Python 3 and an Ubuntu WSL instance. The monitor expects Windows C to be mounted at `/mnt/c` and Tailscale to be installed in Ubuntu.

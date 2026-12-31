@@ -58,6 +58,8 @@ h1 { margin-top: 7px; font-size: clamp(2.35rem, 5vw, 3.65rem); line-height: 1.07
 .health p, .snapshot { color: var(--muted); font-size: .84rem; }
 .snapshot { display: grid; text-align: right; gap: 2px; flex-shrink: 0; }
 .snapshot time { color: var(--text); font: .78rem var(--data); }
+.backup-status { color: var(--accent); font-size: .73rem; margin-top: 4px; }
+.backup-status[data-verified="false"] { color: var(--muted); }
 
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }

@@ -11,10 +11,11 @@ import math
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from monitor_lab import LOG_DIR, command
+from monitor_lab import LOG_DIR, ROOT, command
 
 
 WEB_ROOT = Path(__file__).with_name("docs")
+BACKUP_STATUS = ROOT / "backups" / "verified" / "status.json"
 WINDOWS_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 WINDOWS_STATUS = r"""
 $boot = $null
@@ -162,7 +163,18 @@ def timeline_for(windows, history):
             for stamp, title, detail, state in sorted(events, reverse=True)]
 
 
-def collect_snapshot(log_dir=LOG_DIR):
+def backup_status(path):
+    try:
+        record = json_object(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError):
+        return None
+    verified = parse_time(record.get("verified_at"))
+    if verified is None or record.get("scope") != "local":
+        return None
+    return {"verified_at": verified.isoformat(), "scope": "local"}
+
+
+def collect_snapshot(log_dir=LOG_DIR, backup_status_path=BACKUP_STATUS):
     latest, history = monitor_records(log_dir)
     now = datetime.now(timezone.utc)
     sampled = parse_time(latest.get("time"))
@@ -185,7 +197,8 @@ def collect_snapshot(log_dir=LOG_DIR):
     elif latest.get("warnings") or latest.get("errors"):
         warnings.append("The scheduled monitor reported a warning or a missing measurement.")
     return dict(sampled_at=sampled.isoformat() if sampled else None, metrics=metrics,
-                services=services, timeline=timeline_for(windows, history), warnings=warnings)
+                services=services, timeline=timeline_for(windows, history), warnings=warnings,
+                backup=backup_status(backup_status_path))
 
 
 class DashboardHandler(BaseHTTPRequestHandler):

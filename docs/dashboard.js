@@ -97,6 +97,15 @@ function renderSnapshot(snapshot) {
   renderTimeline(snapshot.timeline)
   showTime(find("snapshot-time"), snapshot.sampled_at)
   updateHealth(snapshot.services, snapshot.warnings)
+  if (isLive) {
+    const backup = find("backup-status")
+    const verified = snapshot.backup?.verified_at
+    backup.hidden = false
+    backup.dataset.verified = Boolean(verified)
+    backup.textContent = verified
+      ? `Local backup verified · ${dateFormat.format(new Date(verified))}`
+      : "No verified local backup"
+  }
 }
 
 function renderBenchmarks(data) {

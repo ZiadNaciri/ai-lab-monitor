@@ -23,13 +23,24 @@ class SnapshotTest(unittest.TestCase):
             windows = {"boot_at": "2026-01-15T10:00:00.1234567Z", "model_status": 401}
             with patch.object(dashboard, "command", side_effect=[json.dumps(windows), "active", "100.64.0.25"]), \
                     patch.object(dashboard, "workbench_status", return_value=200):
-                result = dashboard.collect_snapshot(path)
+                result = dashboard.collect_snapshot(path, path / "backup-status.json")
 
         self.assertEqual(result["sampled_at"], stamp)
         self.assertEqual(result["metrics"]["memory"]["samples"], [8])
         self.assertEqual([service["state"] for service in result["services"]], ["up", "up", "up"])
         self.assertEqual(result["timeline"][0]["title"], "Monitor check passed")
         self.assertNotIn("100.64.0.25", json.dumps(result))
+        self.assertIsNone(result["backup"])
+
+    def test_backup_status_exposes_only_verification_time_and_scope(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "backup-status.json"
+            verified = "2026-01-15T10:00:00+00:00"
+            path.write_text(json.dumps({"verified_at": verified, "scope": "local", "filename": "private.zip"}),
+                            encoding="utf-8")
+            self.assertEqual(dashboard.backup_status(path), {"verified_at": verified, "scope": "local"})
+            path.write_text('{"verified_at":"not a date","scope":"local"}', encoding="utf-8")
+            self.assertIsNone(dashboard.backup_status(path))
 
 
 class DashboardRoutesTest(unittest.TestCase):

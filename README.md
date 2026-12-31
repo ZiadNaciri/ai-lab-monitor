@@ -1,6 +1,35 @@
 # AI Lab Monitor
 
-A small Python monitor for an Ubuntu WSL lab. It records WSL memory and load, free space on the Windows C drive, and Tailscale service and IPv4 status. It also checks for WSL thermal zones when available.
+A lightweight health dashboard for an Ubuntu WSL lab on Windows. See available memory and disk space, check the services you use remotely, and see when the lab recovered after a reboot.
+
+[Open the interactive demo](https://ziadnaciri.github.io/ai-lab-monitor/). Select **Simulate a service failure** to see how the lab responds when the local model API goes down. The demo uses sample health metrics and the lab’s recorded CPU benchmarks.
+
+## Run the live dashboard
+
+Start the monitor first to write the initial snapshot, then start the dashboard from the checkout.
+
+```bash
+python3 monitor_lab.py
+python3 dashboard.py
+```
+
+Open `http://127.0.0.1:8081/`. The private view reads the existing monitor logs, checks Tailscale and the two local services, and reads Windows boot time and the recovery task’s latest result. Opportunity Hunter is checked on WSL port `8080`, and LM Studio is checked on Windows port `1234`. HTTP 401 from LM Studio is healthy because the probe sends no token. The live view marks a monitor snapshot stale after 25 minutes.
+
+To open the dashboard from another device, use your existing authorized SSH access. Replace `user@lab-host` with your own Tailscale SSH destination and open the same URL on that device.
+
+```bash
+ssh -N -L 127.0.0.1:8081:127.0.0.1:8081 user@lab-host
+```
+
+For startup under WSL systemd, install the included user unit. Its working directory assumes the checkout is at `~/lab/projects/ai-lab-monitor`.
+
+```bash
+install -D -m 644 ai-lab-monitor-dashboard.service ~/.config/systemd/user/ai-lab-monitor-dashboard.service
+systemctl --user daemon-reload
+systemctl --user enable --now ai-lab-monitor-dashboard.service
+```
+
+The public site serves only `docs/`, including the fictional snapshot in `demo.json`. The live endpoint reads the host’s files at request time and keeps addresses and raw logs out of its response.
 
 ## Run once
 

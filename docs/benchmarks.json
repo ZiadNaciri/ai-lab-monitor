@@ -1,0 +1,8 @@
+{
+  "setup": "Intel Core i7-8665U · LM Studio on Windows · CPU only · Q4_K_M · 4,096-token context",
+  "note": "One run per model with the same Python prompt. Rates include prompt processing and request overhead. The 3B run overlapped the 7B download.",
+  "models": [
+    {"name": "Qwen2.5-Coder 3B Instruct", "tokens": 216, "seconds": 34.96},
+    {"name": "Qwen2.5-Coder 7B Instruct", "tokens": 237, "seconds": 71.78}
+  ]
+}

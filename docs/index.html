@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Workstation health, reboot recovery, and local model benchmarks for an Ubuntu WSL AI lab.">
+  <title>AI Lab Monitor</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to dashboard</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>AI Lab Monitor</a>
+      <a class="source-link" href="https://github.com/ZiadNaciri/ai-lab-monitor">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell" id="overview">
+    <div class="heading">
+      <div>
+        <p class="mode" id="mode"><span aria-hidden="true"></span> Sample data</p>
+        <h1>Lab overview</h1>
+        <p class="subtitle">Workstation health, reboot recovery, and local AI performance.</p>
+      </div>
+      <button class="action" type="button" id="simulate" hidden><span aria-hidden="true">⚡</span> Simulate a service failure</button>
+    </div>
+
+    <section class="health" id="health" aria-label="Current lab health" aria-live="polite">
+      <div class="health-summary">
+        <span class="indicator" aria-hidden="true"></span>
+        <div><h2 id="health-title">Checking lab status</h2><p id="health-detail">Waiting for a snapshot</p></div>
+      </div>
+      <div class="snapshot"><span>Monitor snapshot</span><time id="snapshot-time">—</time></div>
+    </section>
+
+    <section aria-label="Resource metrics" class="metrics" id="metrics">
+      <article class="card metric" id="memory"><h2>WSL memory</h2><div class="reading">—</div><p class="metric-context">Available memory</p><div class="spark" aria-hidden="true"></div></article>
+      <article class="card metric" id="storage"><h2>Windows storage</h2><div class="reading">—</div><p class="metric-context">Free on C drive</p><div class="spark" aria-hidden="true"></div></article>
+      <article class="card metric" id="load"><h2>WSL load</h2><div class="reading">—</div><p class="metric-context">1-minute load average</p><div class="spark" aria-hidden="true"></div></article>
+    </section>
+
+    <div class="details">
+      <section class="card panel" aria-labelledby="service-heading">
+        <h2 id="service-heading">Services</h2>
+        <ul class="services" id="services"><li class="empty">Waiting for service checks.</li></ul>
+      </section>
+      <section class="card panel" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Reboot timeline</h2>
+        <ol class="timeline" id="timeline"><li class="empty">Waiting for recovery records.</li></ol>
+      </section>
+    </div>
+
+    <section class="card panel benchmark" aria-labelledby="benchmark-heading">
+      <div class="benchmark-heading">
+        <div><h2 id="benchmark-heading">Local AI benchmarks</h2><p id="benchmark-setup">Loading benchmark setup…</p></div>
+        <span class="benchmark-unit">Output tokens / sec</span>
+      </div>
+      <div class="benchmark-rows" id="benchmarks"></div>
+      <p class="benchmark-note" id="benchmark-note"></p>
+    </section>
+  </main>
+
+  <footer class="shell foot"><p id="footer-note">Sample health metrics. Benchmarks from the lab’s recorded CPU tests.</p><a href="https://github.com/ZiadNaciri/ai-lab-monitor#run-the-live-dashboard">Run it locally <span aria-hidden="true">↗</span></a></footer>
+  <noscript><p class="shell">Enable JavaScript to view dashboard metrics and simulate a service failure.</p></noscript>
+</body>
+</html>

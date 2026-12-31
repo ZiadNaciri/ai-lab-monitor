@@ -1,0 +1,12 @@
+[Unit]
+Description=AI Lab Monitor local dashboard
+
+[Service]
+WorkingDirectory=%h/lab/projects/ai-lab-monitor
+ExecStart=/usr/bin/python3 -m dashboard
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+
+[Install]
+WantedBy=default.target

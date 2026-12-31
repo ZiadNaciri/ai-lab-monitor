@@ -1,0 +1,19 @@
+{
+  "sampled_at": "2026-01-15T10:42:00Z",
+  "metrics": {
+    "memory": {"value": 19.8, "total": 24, "samples": [16.4, 17.1, 16.8, 18.4, 19.2, 18.5, 17.9, 18.2, 19.5, 19.2, 19.8, 19.8]},
+    "storage": {"value": 512, "percent": 76, "samples": [514, 514, 513, 513, 514, 513, 512, 512, 512, 511, 512, 512]},
+    "load": {"value": 0.32, "samples": [0.26, 0.52, 0.31, 0.4, 0.62, 0.31, 0.23, 0.53, 0.68, 0.44, 0.26, 0.32]}
+  },
+  "services": [
+    {"id": "tailscale", "name": "Tailscale", "state": "up", "detail": "Private network connected"},
+    {"id": "workbench", "name": "Opportunity Hunter", "state": "up", "detail": "Local workbench responding"},
+    {"id": "model", "name": "LM Studio", "state": "up", "detail": "Local API requires a token"}
+  ],
+  "timeline": [
+    {"time": "2026-01-15T10:42:00Z", "title": "Monitor check passed", "detail": "Disk, memory, and Tailscale within thresholds", "state": "up"},
+    {"time": "2026-01-15T10:33:34Z", "title": "Startup checks passed", "detail": "WSL and lab services recovered", "state": "up"},
+    {"time": "2026-01-15T10:32:38Z", "title": "Windows booted", "detail": "Startup task initiated after boot", "state": "neutral"}
+  ],
+  "warnings": []
+}

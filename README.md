@@ -37,6 +37,8 @@ The live view also shows the last verified local backup if a restore-check job w
 
 The alert job checks Opportunity Hunter and LM Studio every ten minutes. It sends an outage alert after two consecutive failed checks and a recovery alert when the service responds again. The messages include the check result, detection time, and the estimated incident window. The job reports status and leaves service recovery to the lab’s startup tasks.
 
+Checks wait until WSL has been running for five minutes. A WSL reboot or a gap longer than 15 minutes clears unconfirmed failures. Outages that already triggered an alert still get a recovery message when the service responds again.
+
 The setup uses the same Ubuntu WSL and Python 3.11+ environment as the live dashboard. Keep the checkout at `~/lab/projects/ai-lab-monitor` so the checker can reuse the existing probes, including Windows PowerShell interop for LM Studio.
 
 From the repository root, install the job and create your own bot with [BotFather](https://core.telegram.org/bots/tutorial#obtain-your-bot-token). Replace `ExampleLabBot` below with its username.

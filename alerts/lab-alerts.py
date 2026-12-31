@@ -19,6 +19,8 @@ import time
 PRIVATE = Path.home() / ".config/ai-lab-alerts"
 CONFIG = PRIVATE / "telegram.json"
 STATE = PRIVATE / "states.json"
+STARTUP_GRACE_SECONDS = 5 * 60
+MAX_CHECK_GAP_SECONDS = 15 * 60
 
 
 def store(path, data):
@@ -89,6 +91,18 @@ def transition(previous, status, now):
     return current, "outage" if current["failures"] == 2 and not notified else None
 
 
+def prepare_states(states, boot_id, checked_at):
+    last_check = states.get("last_check")
+    same_run = (states.get("boot_id") == boot_id
+                and type(last_check) in (int, float)
+                and 0 <= checked_at - last_check <= MAX_CHECK_GAP_SECONDS)
+    if not same_run:
+        for key in ("workbench", "model"):
+            if not states.get(key, {}).get("notified"):
+                states.pop(key, None)
+    states.update(boot_id=boot_id, last_check=checked_at)
+
+
 def text_for(service, event, now, since):
     time_format = "%Y-%m-%d %H:%M %Z"
     first_failed = datetime.fromisoformat(since).astimezone(now.tzinfo) if since else now
@@ -111,6 +125,11 @@ def text_for(service, event, now, since):
 
 
 def check(config):
+    uptime = float(Path("/proc/uptime").read_text().split()[0])
+    if uptime < STARTUP_GRACE_SECONDS:
+        print("Waiting for the five-minute startup grace period.")
+        return
+    boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     sys.path.insert(0, str(Path.home() / "lab/projects/ai-lab-monitor"))
     from dashboard import WINDOWS_POWERSHELL, WINDOWS_STATUS, command, json_object, service_statuses
 
@@ -118,6 +137,7 @@ def check(config):
     windows = json_object(command(WINDOWS_POWERSHELL, "-NoProfile", "-NonInteractive",
                                   "-WindowStyle", "Hidden", "-Command", WINDOWS_STATUS))
     now = datetime.now().astimezone()
+    prepare_states(states, boot_id, now.timestamp())
     failed = False
     for service in service_statuses(windows):
         key = service["id"]

@@ -102,6 +102,9 @@ h1 { margin-top: 7px; font-size: clamp(2.35rem, 5vw, 3.65rem); line-height: 1.07
 .bar { display: block; width: var(--width); height: 100%; background: linear-gradient(90deg, #3f998f, var(--accent)); border-radius: inherit; }
 .benchmark-row:nth-child(2) .bar { background: linear-gradient(90deg, #4a779c, #86badf); }
 .benchmark-value { text-align: right; font: 650 .97rem var(--data); }
+.benchmark-metrics { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; margin: -.25rem 0 .4rem; }
+.benchmark-metrics dt { color: var(--muted); font-size: .75rem; }
+.benchmark-metrics dd { margin: 0; font: 650 .85rem var(--data); }
 .benchmark-note { margin-top: 11px; }
 .foot { display: flex; justify-content: space-between; gap: 15px; padding-block: 20px 29px; font-size: .79rem; }
 

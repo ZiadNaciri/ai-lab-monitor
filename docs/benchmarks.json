@@ -1,8 +1,31 @@
 {
   "setup": "Intel Core i7-8665U · LM Studio on Windows · CPU only · Q4_K_M · 4,096-token context",
-  "note": "One run per model with the same Python prompt. Rates include prompt processing and request overhead. The 3B run overlapped the 7B download.",
+  "note": "Five fixed Python tasks, one attempt each at temperature 0 after a warm-up. Tokens/sec includes request overhead. First-token latency is the median. Peak RAM is whole Windows host physical memory in use, sampled once per second.",
+  "measured_at": "2026-12-31",
   "models": [
-    {"name": "Qwen2.5-Coder 3B Instruct", "tokens": 216, "seconds": 34.96},
-    {"name": "Qwen2.5-Coder 7B Instruct", "tokens": 237, "seconds": 71.78}
+    {
+      "name": "Qwen2.5-Coder 3B Instruct",
+      "tokens": 409,
+      "seconds": 73.45,
+      "passed": 3,
+      "total": 5,
+      "ttft_seconds": 2.01,
+      "peak_ram_gib": 11.27,
+      "median_response_seconds": 15.42,
+      "cases_passed": 23,
+      "cases_total": 30
+    },
+    {
+      "name": "Qwen2.5-Coder 7B Instruct",
+      "tokens": 319,
+      "seconds": 125.41,
+      "passed": 3,
+      "total": 5,
+      "ttft_seconds": 3.54,
+      "peak_ram_gib": 13.79,
+      "median_response_seconds": 24.18,
+      "cases_passed": 23,
+      "cases_total": 30
+    }
   ]
 }

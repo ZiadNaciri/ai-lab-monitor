@@ -33,6 +33,25 @@ The public site serves only `docs/`, including the fictional snapshot in `demo.j
 
 The live view also shows the last verified local backup if a restore-check job writes `verified_at` and `scope` set to `local` to `~/lab/backups/verified/status.json`. The status file and backup archives stay outside the repository.
 
+## Reproduce the local coding benchmark
+
+The suite uses five original Python function tasks and 30 checks. Models receive the function specification and the evaluator holds the test cases separately. A task passes only when every case passes. The method draws on [HumanEval](https://arxiv.org/abs/2107.03374) for functional correctness and [EvalPlus](https://arxiv.org/abs/2305.01210) for broader edge-case coverage. [SWE-bench](https://arxiv.org/abs/2310.06770) evaluates repository-level fixes.
+
+Both models run one prediction at a time with the same CPU-only settings, a 4,096-token context and temperature zero. The first call is a warm-up. The dashboard shows tasks passed, total output tokens divided by total request time, median first-token and full-response latencies, and sampled peak Windows physical memory in use. The memory reading includes background processes, and the latency includes loopback proxy overhead. These are one-run results for this hardware and task set.
+
+Run the reference checks on Ubuntu WSL with Bubblewrap available. Candidate code executes in an isolated Linux process with resource limits and a read-only test input.
+
+```bash
+python3 -m unittest -v test_benchmarks
+```
+
+For generation, start Windows LM Studio with its localhost API and authentication enabled. Start a [WSL loopback bridge](https://github.com/ZiadNaciri/ai-lab-task-tracker/blob/main/scripts/lm-studio-wsl-bridge.py) and leave LM Studio idle. Pass the WSL path to `lms.exe` and to a private file containing an `AI_LAB_LM_STUDIO_TOKEN` entry. Choose an output path outside the repository for the per-task results. The runner unloads the benchmark model instances when finished.
+
+```bash
+python3 benchmarks/run.py --lms "$LMS_WINDOWS_PATH" \
+  --token-file "$LAB_TOKEN_FILE" --output "$HOME/lab/experiments/local-model-comparison.json"
+```
+
 ## Optional Telegram alerts
 
 The alert job checks Opportunity Hunter and LM Studio every ten minutes. It sends an outage alert after two consecutive failed checks and a recovery alert when the service responds again. The messages include the check result, detection time, and the estimated incident window. The job reports status and leaves service recovery to the lab’s startup tasks.

@@ -122,6 +122,21 @@ function renderBenchmarks(data) {
     const rate = node("span", "benchmark-value", rates[index].toFixed(1))
     rate.setAttribute("aria-label", `${rates[index].toFixed(1)} output tokens per second`)
     row.append(node("span", "benchmark-model", model.name), track, rate)
+    const metrics = node("dl", "benchmark-metrics")
+    metrics.setAttribute("aria-label", `Benchmark details for ${model.name}`)
+    for (const [label, value] of [
+      ["Tasks passed", Number.isFinite(model.passed) && model.total > 0 ? `${model.passed} / ${model.total}` : null],
+      ["Cases passed", Number.isFinite(model.cases_passed) && model.cases_total > 0 ? `${model.cases_passed} / ${model.cases_total}` : null],
+      ["Median first token", Number.isFinite(model.ttft_seconds) ? `${model.ttft_seconds.toFixed(2)} s` : null],
+      ["Median full response", Number.isFinite(model.median_response_seconds) ? `${model.median_response_seconds.toFixed(1)} s` : null],
+      ["Peak Windows RAM in use", Number.isFinite(model.peak_ram_gib) ? `${model.peak_ram_gib.toFixed(1)} GiB` : null],
+    ]) {
+      if (value === null) continue
+      const metric = node("div")
+      metric.append(node("dt", "", label), node("dd", "", value))
+      metrics.append(metric)
+    }
+    if (metrics.childElementCount) row.append(metrics)
     row.title = `${model.tokens} output tokens in ${model.seconds.toFixed(2)} seconds`
     return row
   })

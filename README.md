@@ -2,7 +2,7 @@
 
 A lightweight health dashboard for an Ubuntu WSL lab on Windows. See available memory and disk space, check the services you use remotely, and see when the lab recovered after a reboot.
 
-[Open the interactive demo](https://ziadnaciri.github.io/ai-lab-monitor/). Select **Simulate a service failure** to see how the lab responds when the local model API goes down. The demo uses sample health metrics and the lab’s recorded CPU benchmarks.
+[Open the interactive demo](https://ziadnaciri.github.io/ai-lab-monitor/). Select **Simulate a service failure** to see how the dashboard shows a local model API outage. The demo uses sample health and backup status alongside the lab’s recorded CPU benchmarks.
 
 ## Run the live dashboard
 

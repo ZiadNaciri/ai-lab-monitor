@@ -1,0 +1,8 @@
+[Unit]
+Description=Check lab services and send Telegram alerts
+ConditionPathExists=%h/.config/ai-lab-alerts/telegram.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/lab/scripts/lab-alerts.py check
+UMask=0077

@@ -33,6 +33,34 @@ The public site serves only `docs/`, including the fictional snapshot in `demo.j
 
 The live view also shows the last verified local backup if a restore-check job writes `verified_at` and `scope` set to `local` to `~/lab/backups/verified/status.json`. The status file and backup archives stay outside the repository.
 
+## Optional Telegram alerts
+
+The alert job checks Opportunity Hunter and LM Studio every ten minutes. It sends an outage alert after two consecutive failed checks and a recovery alert when the service responds again. The messages include the check result, detection time, and the estimated incident window. The job reports status and leaves service recovery to the lab’s startup tasks.
+
+The setup uses the same Ubuntu WSL and Python 3.11+ environment as the live dashboard. Keep the checkout at `~/lab/projects/ai-lab-monitor` so the checker can reuse the existing probes, including Windows PowerShell interop for LM Studio.
+
+From the repository root, install the job and create your own bot with [BotFather](https://core.telegram.org/bots/tutorial#obtain-your-bot-token). Replace `ExampleLabBot` below with its username.
+
+```bash
+install -D -m 700 alerts/lab-alerts.py ~/lab/scripts/lab-alerts.py
+install -D -m 644 alerts/ai-lab-alerts.service ~/.config/systemd/user/ai-lab-alerts.service
+install -D -m 644 alerts/ai-lab-alerts.timer ~/.config/systemd/user/ai-lab-alerts.timer
+systemctl --user daemon-reload
+python3 ~/lab/scripts/lab-alerts.py pair --bot ExampleLabBot
+```
+
+Paste the token at the hidden prompt. Send the one-time pairing code to your bot in a private Telegram chat. The token, chat ID, and notification state are stored in owner-only files in `~/.config/ai-lab-alerts/`. Keep that directory out of version control.
+
+Send a test notification before enabling the timer.
+
+```bash
+python3 ~/lab/scripts/lab-alerts.py test
+systemctl --user enable --now ai-lab-alerts.timer
+systemctl --user list-timers ai-lab-alerts.timer
+```
+
+To inspect runs, use `journalctl --user -u ai-lab-alerts.service`. To pause automatic delivery, run `systemctl --user disable --now ai-lab-alerts.timer`. The laptop must be running to send alerts. A retry can repeat a message if Telegram accepted the first send and the connection dropped before it returned confirmation.
+
 ## Run once
 
 Requires Python 3 and an Ubuntu WSL instance. The monitor expects Windows C to be mounted at `/mnt/c` and Tailscale to be installed in Ubuntu.

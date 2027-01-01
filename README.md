@@ -35,6 +35,11 @@ The live view also shows the last verified local backup if a restore-check job w
 
 ## Reproduce the local coding benchmark
 
+The dashboard includes two Apache-2.0 community variants, tested with the same five Python tasks as their stock counterparts.
+
+- [Huihui Qwen3.5 4B Abliterated Q4_K_M](https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF) uses Qwen's base release with Huihui's fine-tune and mradermacher's GGUF quantization.
+- [Qwen2.5-Coder 7B Instruct Abliterated Q4_K_M](https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF) uses Qwen's Coder release with Huihui's variant and bartowski's GGUF quantization.
+
 The suite uses five original Python function tasks and 30 checks. Models receive the function specification and the evaluator holds the test cases separately. A task passes only when every case passes. The method draws on [HumanEval](https://arxiv.org/abs/2107.03374) for functional correctness and [EvalPlus](https://arxiv.org/abs/2305.01210) for broader edge-case coverage. [SWE-bench](https://arxiv.org/abs/2310.06770) evaluates repository-level fixes.
 
 Both models run one prediction at a time with the same CPU-only settings, a 4,096-token context and temperature zero. The first call is a warm-up. The dashboard shows tasks passed, total output tokens divided by total request time, median first-token and full-response latencies, and sampled peak Windows physical memory in use. The memory reading includes background processes, and the latency includes loopback proxy overhead. These are one-run results for this hardware and task set.

@@ -1,6 +1,6 @@
 {
   "setup": "Intel Core i7-8665U · LM Studio on Windows · CPU only · Q4_K_M · 4,096-token context",
-  "note": "Five fixed Python tasks, one attempt each at temperature 0 after a warm-up. Tokens/sec includes request overhead. First-token latency is the median. Peak RAM is whole Windows host physical memory in use, sampled once per second. Qwen3.5 used the native LM Studio API with reasoning off and engine-reported first-token latency. The earlier Qwen2.5 runs used streamed chat completions and client-measured first-token latency. All three used the same tasks, test cases, and 192-token output cap.",
+  "note": "Five fixed Python tasks with 30 functional checks, one attempt each at temperature 0 after a warm-up. Models ran one at a time with a 192-token output cap. Tokens/sec includes request overhead. First-token latency is the median, reported by the server for Qwen3.5 with reasoning off and measured by the streaming client for Qwen2.5. Peak Windows RAM includes other running apps. The stock runs were recorded on 2026-12-31; the community variants on 2027-01-01.",
   "measured_at": "2026-12-31",
   "models": [
     {
@@ -36,6 +36,30 @@
       "ttft_seconds": 1.99,
       "peak_ram_gib": 12.47,
       "median_response_seconds": 13.52,
+      "cases_passed": 24,
+      "cases_total": 30
+    },
+    {
+      "name": "Huihui Qwen3.5 4B Abliterated",
+      "tokens": 605,
+      "seconds": 124.07,
+      "passed": 2,
+      "total": 5,
+      "ttft_seconds": 1.92,
+      "peak_ram_gib": 16.4,
+      "median_response_seconds": 23.69,
+      "cases_passed": 12,
+      "cases_total": 30
+    },
+    {
+      "name": "Qwen2.5-Coder 7B Instruct Abliterated",
+      "tokens": 330,
+      "seconds": 104.89,
+      "passed": 4,
+      "total": 5,
+      "ttft_seconds": 3.47,
+      "peak_ram_gib": 17.47,
+      "median_response_seconds": 19.07,
       "cases_passed": 24,
       "cases_total": 30
     }

@@ -33,6 +33,19 @@ The public site serves only `docs/`, including the fictional snapshot in `demo.j
 
 The live view also shows the last verified local backup if a restore-check job writes `verified_at` and `scope` set to `local` to `~/lab/backups/verified/status.json`. The status file and backup archives stay outside the repository.
 
+## Same-session Qwen2.5-Coder 7B repeat
+
+On 2027-01-01, we ran [stock Qwen2.5-Coder 7B Instruct](https://huggingface.co/lmstudio-community/Qwen2.5-Coder-7B-Instruct-GGUF) followed by its [abliterated variant](https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF) on the same Intel Core i7-8665U laptop. Both used LM Studio CPU inference, Q4_K_M weights, a 4,096-token context, temperature 0, and a 192-token output cap. Each model ran one warm-up and one attempt per task over the streamed chat API.
+
+| Model | Initial tasks | Initial checks | Initial time | Repeat tasks | Repeat checks | Repeat time | Repeat tokens/s | Repeat median first token | Repeat peak host RAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock 7B | 3/5 | 23/30 | 125.41 s | 3/5 | 23/30 | 98.87 s | 3.23 | 3.20 s | 17.69 GiB |
+| Abliterated 7B | 4/5 | 24/30 | 104.89 s | 4/5 | 24/30 | 100.98 s | 3.27 | 3.21 s | 17.70 GiB |
+
+In the initial runs, the abliterated model was 20.52 seconds faster over the five tasks. In the repeat, the abliterated model was 2.11 seconds slower over the five tasks. The repeat generated 319 output tokens for stock and 330 for the abliterated model. Total response time includes the time to generate different-length answers.
+
+These timings describe one same-session repeat with a fixed run order. Host load, output length, and run order can affect the measurements. Peak RAM includes other Windows processes.
+
 ## Reproduce the local coding benchmark
 
 The dashboard includes two Apache-2.0 community variants, tested with the same five Python tasks as their stock counterparts.

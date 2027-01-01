@@ -1,6 +1,6 @@
 {
   "setup": "Intel Core i7-8665U · LM Studio on Windows · CPU only · Q4_K_M · 4,096-token context",
-  "note": "Five fixed Python tasks with 30 functional checks, one attempt each at temperature 0 after a warm-up. Models ran one at a time with a 192-token output cap. Tokens/sec includes request overhead. First-token latency is the median, reported by the server for Qwen3.5 with reasoning off and measured by the streaming client for Qwen2.5. Peak Windows RAM includes other running apps. The stock runs were recorded on 2026-12-31; the community variants on 2027-01-01.",
+  "note": "Five fixed Python tasks with 30 functional checks, one attempt each at temperature 0 after a warm-up. Models ran one at a time with a 192-token output cap. Tokens/sec includes request overhead. First-token latency is the median, reported by the server for Qwen3.5 with reasoning off and measured by the streaming client for Qwen2.5. Peak Windows RAM includes other running apps. The stock runs were recorded on 2026-12-31; the community variants on 2027-01-01. In the 7B same-session repeat, stock took 98.9 s and passed 3/5 tasks. The abliterated variant took 101.0 s and passed 4/5. The rows above show the initial runs. See the repository README for both runs.",
   "measured_at": "2026-12-31",
   "models": [
     {
